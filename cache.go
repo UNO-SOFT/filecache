@@ -206,14 +206,14 @@ func (C *Cache) trim() error {
 	cutoffSize := C.trimSize
 	sizeCutoffTime := now.Add(-C.trimInterval)
 	var size int64
-	for i := 0; i < 256; i++ {
+	for i := range 256 {
 		subdir := filepath.Join(C.dir, fmt.Sprintf("%02x", i))
 		size += C.trimSubdir(subdir, cutoffTime, cutoffSize, sizeCutoffTime)
 	}
 	C.logger.Warn("trim", "size", size, "maxSize", C.maxSize)
 	if C.maxSize > 0 && size > C.maxSize {
 		C.logger.Warn("truncate cache", "maxSize", C.maxSize, "size", size)
-		for i := 0; i < 256; i++ {
+		for i := range 256 {
 			subdir := filepath.Join(C.dir, fmt.Sprintf("%02x", i))
 			dis, _ := os.ReadDir(subdir)
 			for _, di := range dis {
